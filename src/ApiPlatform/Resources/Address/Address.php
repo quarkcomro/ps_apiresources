@@ -22,6 +22,7 @@ namespace PrestaShop\Module\APIResources\ApiPlatform\Resources\Address;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\NotExposed;
 use PrestaShop\PrestaShop\Core\Domain\Address\Command\DeleteAddressCommand;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressNotFoundException;
@@ -37,6 +38,10 @@ use Symfony\Component\HttpFoundation\Response;
             scopes: [
                 'address_write',
             ],
+        ),
+        new NotExposed(
+            uriTemplate: '/addresses/{addressId}',
+            requirements: ['addressId' => '\d+'],
         ),
     ],
     exceptionToStatus: [
